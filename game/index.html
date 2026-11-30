@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172d2c">
+  <title>Emberfall Hollow</title>
+  <style>
+    * { box-sizing: border-box }
+    html, body { margin: 0; height: 100%; background: #132524; overflow: hidden }
+    body { display: grid; place-items: center }
+    canvas { display: block; width: min(100vw, 177.77778vh); height: auto; touch-action: none; outline: 0 }
+    canvas:focus-visible { outline: 2px solid #ffc071; outline-offset: -2px }
+  </style>
+</head>
+<body>
+  <canvas id="hollow" width="1280" height="720" tabindex="0" aria-label="Emberfall Hollow survival game. Press Enter to begin. Move with WASD or arrows, click to gather or attack. C crafts, B builds.">Emberfall Hollow requires Canvas.</canvas>
+  <script src="./world.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./inventory.js"></script>
+  <script src="./camp.js"></script>
+  <script src="./survival.js"></script>
+  <script src="./combat.js"></script>
+  <script src="./drawing.js"></script>
+  <script src="./landscape.js"></script>
+  <script src="./camp-art.js"></script>
+  <script src="./characters.js"></script>
+  <script src="./lighting.js"></script>
+  <script src="./hud.js"></script>
+  <script src="./scenes.js"></script>
+  <script src="./input.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>
