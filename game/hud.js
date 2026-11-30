@@ -86,7 +86,6 @@ function vitals(g,w) {
     g.fillStyle=color;g.fillRect(146,y-4,109*value/100,8);
     for(const dx of [27,54,81]) {g.fillStyle="#37413488";g.fillRect(146+dx,y-4,1,8);}
     label(g,String(Math.ceil(value)),300,y,18,ui.cream,"right");
-    if(name==="Warmth" && value<100 && hotSource(w,w.player)) line(g,[306,y+3,309,y-2,312,y+3],"#a6cda3",1.6);
   });
 }
 function weatherIcon(g,wet,night,x,y) {
@@ -104,12 +103,13 @@ function weatherIcon(g,wet,night,x,y) {
   });
 }
 function weatherPanel(g,w) {
-  const wet=raining(w),night=phase(w)==="Night",forecast=!wet && w.rainAt-w.clock>=0 && w.rainAt-w.clock<18;
+  const currentPhase=phase(w),night=currentPhase==="Night";
+  const wet=raining(w),forecast=!wet && w.rainAt-w.clock>=0 && w.rainAt-w.clock<18;
   woodPanel(g,993,18,267,84);
   weatherIcon(g,wet||forecast,night,1030,59);
   line(g,[1060,30,1060,89],"#beb08155",1);
-  label(g,"Day "+w.day+" · "+phase(w),1074,44,25,ui.cream,"left","serif");
-  label(g,wet?"Acid rain":forecast?"Rain approaching":night?"Ash beast horde":phase(w)==="Dusk"?"Last light":"Clear skies",1074,76,17,wet||forecast?ui.gold:ui.muted);
+  label(g,"Day "+w.day+" · "+(currentPhase==="Day"?"Daytime":currentPhase),1074,44,25,ui.cream,"left","serif");
+  label(g,wet?"Acid rain":forecast?"Rain approaching":night?"Ash beast horde":currentPhase==="Dusk"?"Last light":"Clear skies",1074,76,17,wet||forecast?ui.gold:ui.muted);
 }
 function backpack(g,w) {
   woodPanel(g,slotX(0)-8,slotY-5,538,79);

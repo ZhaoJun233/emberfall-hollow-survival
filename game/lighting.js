@@ -9,12 +9,17 @@ function wetPools(g,w) {
   for(const p of w.pools) if(visible(w,p,220)) {
     const r=randomStream(p.seed);
     patchShape(g,p.x,p.y,p.rx*.94,p.ry*.94,p.seed,"#9ab247ce",34);
-    for(let i=0;i<32;i++) {
+    for(let i=0;i<40;i++) {
       const a=r()*TAU,d=Math.sqrt(r())*.84,x=p.x+Math.cos(a)*p.rx*d,y=p.y+Math.sin(a)*p.ry*d;
-      const u=(w.time*.7+r())%1,rad=2+u*7;
+      const u=(w.time*.7+r())%1,rad=3+u*9;
       g.beginPath();g.ellipse(x,y,rad,rad*.34,0,0,TAU);
-      g.lineWidth=1;g.strokeStyle="#dbe9a7";g.stroke();
-      if(i%3===0) {oval(g,x+1,y-4-u*5,2.6,3,"#cee48b");oval(g,x,y-6-u*5,1,1,"#eff5b4");}
+      g.lineWidth=1.5;g.strokeStyle="#e6f4ac";g.stroke();
+      if(i%2===0) {
+        const radius=3.5+u*3,top=y-3-u*10;
+        oval(g,x,top,radius,radius*1.06,"#718647");
+        oval(g,x,top-1,radius-.9,radius-.6,"#ddf28c");
+        oval(g,x-radius*.32,top-radius*.44,radius*.34,radius*.23,"#fcffd8");
+      }
     }
   }
 }
@@ -60,11 +65,11 @@ function lightWorld(g,w,lights) {
 }
 function air(g,w) {
   const wet=raining(w),t=w.time,r=randomStream(w.seed);
-  for(let i=0;i<(wet?162:52);i++) {
+  for(let i=0;i<(wet?240:52);i++) {
     const u=r(),v=r(), k=.5+r()*.7;
     if(wet) {
       const x=(u*1630+180-(t*155*k)%1630+1630)%1630-130, y=(v*810+t*435*k)%810-60;
-      line(g,[x,y,x-8*k,y+22*k],i%4?"#c9e0ad67":"#e4f3b7b3",1.1*k);
+      line(g,[x,y,x-15*k,y+42*k],i%4?"#e0f3bba6":"#f3ffd9ed",2.1*k);
       if(i%9===0) {const h=(t+u)%1;line(g,[x-8*h,y+13,x-3,y+15,x+6*h,y+13],"#d7e9a3",1.3);}
     } else {
       const x=(u*1360+t*9*k)%1360-40,y=(v*800-t*8*k%800+800)%800-40;
